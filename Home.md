@@ -28,7 +28,7 @@ OptiXではユーザーがいくつかの種類のプログラムを記述する
   レイと物体の衝突判定を記述する。プリミティブインデックスが取得できるため、例えば三角形メッシュでは処理すべき三角形を特定できる。
 * **Bounding Box**  
   物体を構成するプリミティブごとのBoudning Box (AABB)を計算する。
-* **Selector**  
+* **Selector Visit**  
   後述のシーングラフをトラバース中に動的にメッシュのLOD選択などを行う際に記述する。
 * **Callable**  
   任意のプログラム中から呼ぶことのできるプログラムで目的も任意。実質関数ポインター。
@@ -43,4 +43,10 @@ OptiXではユーザーがいくつかの種類のプログラムを記述する
   GeometryGroup, Group, Transform, Selectorを子としてひとつ登録する。シーン中の物体の移動・回転はTransformの値の変化を通じて実現される。  
   Transformを変化させた場合には上位の階層にあるGroupの加速機構の再計算をOptiXに対して指示する必要がある。
 * **optix::Selector**  
-  GeometryGroup, Group, Transform, Selectorを子として複数個登録する。前述のSelector Programと合わせて物体のLOD選択を実現する。
+  GeometryGroup, Group, Transform, Selectorを子として複数個登録する。前述のSelector Visit Programと合わせて物体のLOD選択を実現する。
+
+### 変数・バッファーのバインドとスコープ
+プログラム実行中に参照するバッファーやテクスチャー、変数をプログラム自身やシーングラフを構成するOptiXオブジェクトにバインドすることできる。またプログラム中の同じ変数やバッファーに対して複数のスコープでバインドを行うことできる。参照の優先順位は以下のようになっている。  
+|Title|Type|Description|
+|:---|:---|:---|
+|table|string|テーブルを表示したい|
