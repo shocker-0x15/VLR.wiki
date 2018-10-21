@@ -53,7 +53,7 @@ OptiXではユーザーがいくつかの種類のプログラムを記述する
 | Program | 1 | 2 | 3 | 4 |
 | ---- | ---- | ---- | ---- | ---- |
 | Closest Hit / Any Hit | Program | GeometryInstance | Material | Context |
-| Intersection / Bounding Box | Program | GeometryInstance | Material | Context |
+| Intersection / Bounding Box | Program | GeometryInstance | Geometry | Context |
 | Ray Generation / Exception / Miss | Program | Context |
 | Selector Visit | Program | Node\* |
 
