@@ -46,8 +46,11 @@ OptiXではユーザーがいくつかの種類のプログラムを記述する
   GeometryGroup, Group, Transform, Selectorを子として複数個登録する。前述のSelector Visit Programと合わせて物体のLOD選択を実現する。
 
 ### 変数・バッファーのバインドとスコープ
-プログラム実行中に参照するバッファーやテクスチャー、変数をプログラム自身やシーングラフを構成するOptiXオブジェクトにバインドすることできる。またプログラム中の同じ変数やバッファーに対して複数のスコープでバインドを行うことできる。参照の優先順位は以下のようになっている。  
-| TH1 | TH2 |
-----|---- 
-| TD1 | TD3 |
-| TD2 | TD4 |
+プログラム実行中に参照するバッファーやテクスチャー、変数をプログラム自身やシーングラフを構成するOptiXオブジェクトにバインドすることできる。またプログラム中の同じ変数やバッファーに対して複数のスコープでバインドを行うことできる。参照の優先順位は以下のようになっている。 
+
+| Program | 1 | 2 | 3 | 4 |
+| ---- | ---- | ---- | ---- | ---- |
+| Closest Hit / Any Hit | Program | GeometryInstance | Material | Context |
+| Intersection / Bounding Box | Program | GeometryInstance | Material | Context |
+| Ray Generation / Exception / Miss | Program | Context |
+| Selector Visit | Program | Node |
