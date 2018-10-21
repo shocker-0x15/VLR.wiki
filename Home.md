@@ -71,14 +71,14 @@ https://speakerdeck.com/shocker_0x15/path-tracing
 
 ### attribute変数の最小化
 衝突点の情報をIntersection Programで全て計算してattributeとして保持するのは、衝突点が実際に最近点になるか不明かつGPUのレジスター使用量にも悪影響があるため効率が悪い。物体表面の位置はプリミティブインデックスと2つの変数があれば特定できる。Closest Hit Programからこれらの情報を用いて最も近い衝突点の情報を復元する。
-Closest Hit ProgramからはGeometryスコープの変数にはアクセスできない。頂点バッファーなどの幾何情報にアクセスする必要があるため、それらの情報はGeometryではなく、GeometryInstanceスコープにバインドしておく(Intersection / Boudning Box ProgramからGeometry Instanceは参照することができる)。
+Closest Hit ProgramからはGeometryスコープの変数にはアクセスできない。頂点バッファーなどの幾何情報にアクセスする必要があるため、それらの情報はGeometryではなく、GeometryInstanceスコープにバインドしておく(Intersection / Boudning Box ProgramからGeometryInstanceは参照することができる)。
 
 ### 様々なマテリアルの実現
 OptiXではoptix::MaterialごとにClosest Hit / Any Hit Programを設定できる。  
 => ~~マテリアル種別ごとに異なるClosest Hit / Any Hit Programを用意する。~~
 
 実際にパストレーシングのロジックを考えてみると、マテリアル種別によって差が生じる場所はBSDFの評価やBSDFサンプリング部分だけで、implicit light path, NEE, RR, ウェイトの計算など共通する部分が非常に多い。せっかくの共通する部分を異なるClosest Hit Programで実行するとdivergenceだらけになってGPUのSIMD稼働率が下がる。  
-=> マテリアル種別によって異なる部分をCallable Programで処理する。Closest Hit/Any Hitはそれぞれ一種類、全体で共通にする。
+=> マテリアル種別によって異なる部分をCallable Programで処理する。Closest Hit / Any Hitはそれぞれ一種類、全体で共通にする。
 
 OptiX 3.5からの仕様に含まれているBindless Callable Programの仕組みを使えば、optix::MaterialごとにCallable Programをいくつも直接バインドするのではなく、Callable Program(のID)をマテリアル種別ごとにまとめた構造体を記録したバッファーをContextスコープで用意、各optix::Materialにはそのバッファー中のインデックスをバインドするだけで済む。パフォーマンス面は不明だが、柔軟性はこの方法のほうが高い。  
 さらに言えば、optix::GeometryInstanceごとにoptix::Materialはひとつという運用にすることで、GeometryInstanceスコープに前述のインデックスをバインドしてマテリアルを区別させることもできる。この場合optix::Materialの役目は、共通のClosest Hit / Any Hit Programを関連付けるだけになり全体でひとつあれば十分になる。
@@ -95,3 +95,6 @@ Closest Hit Programでマテリアルインデックス取得
 ### アルファテスト
 アルファテクスチャーによる物体形状への影響を実現するには、Any Hit Programでアルファテクスチャーをサンプル、値に応じて(確率的に)衝突を無視すれば良い。
 シーン中のアルファテストを必要とする物体の割合にもよるかもしれないが、全ての物体でアルファテストを行わせるのは効率が悪い可能性がある。そのため、Any Hit Programはアルファテストの有無で使い分ける場合があり、全体で2つのoptix::Materialを用意した。
+
+## 参考文献
+[Implement Physically Based Ray Tracing with OptiX and MDL](http://on-demand.gputechconf.com/gtc/2016/presentation/s6244-roettger-optix-mdl.pdf)
