@@ -80,7 +80,7 @@ OptiXではoptix::MaterialごとにClosest Hit / Any Hit Programを設定でき�
 実際にパストレーシングのロジックを考えてみると、マテリアル種別によって差が生じる場所はBSDFの評価やBSDFサンプリング部分だけで、implicit light path, NEE, RR, ウェイトの計算など共通する部分が非常に多い。せっかくの共通する部分を異なるClosest Hit Programで実行するとdivergenceだらけになってGPUのSIMD稼働率が下がる。  
 => マテリアル種別によって異なる部分をCallable Programで処理する。Closest Hit / Any Hitはそれぞれ一種類、全体で共通にする。
 
-OptiX 3.5からの仕様に含まれているBindless Callable Programの仕組みを使えば、optix::MaterialごとにCallable Programをいくつも直接バインドするのではなく、Callable Program(のID)をマテリアル種別ごとにまとめた構造体を記録したバッファーをContextスコープで用意、各optix::Materialにはそのバッファー中のインデックスをバインドするだけで済む。パフォーマンス面は不明だが、柔軟性はこの方法のほうが高い。  
+OptiX 3.6からの仕様に含まれているBindless Callable Programの仕組みを使えば、optix::MaterialごとにCallable Programをいくつも直接バインドするのではなく、Callable Program(のID)をマテリアル種別ごとにまとめた構造体を記録したバッファーをContextスコープで用意、各optix::Materialにはそのバッファー中のインデックスをバインドするだけで済む。パフォーマンス面は不明だが、柔軟性はこの方法のほうが高い。  
 さらに言えば、optix::GeometryInstanceごとにoptix::Materialはひとつという運用にすることで、GeometryInstanceスコープに前述のインデックスをバインドしてマテリアルを区別させることもできる。この場合optix::Materialの役目は、共通のClosest Hit / Any Hit Programを関連付けるだけになり全体でひとつあれば十分になる。
 
 マテリアルの種類ごとにBSDFのパラメター構築のために読む変数やテクスチャー・バッファーは異なる。
