@@ -12,7 +12,7 @@
   ひとつのoptix::Geometryと複数のoptix::Materialを関連付ける。
 
 ### プログラム
-OptiXではユーザーがいくつかの種類のプログラムを記述することでレンダラーを作り上げる。
+OptiXではユーザーがいくつかの種類の(optix::ProgramというOptiXオブジェクトで管理する)プログラムを記述することでレンダラーを作り上げる。
 * **Ray Generation**  
   レイの生成を行う。ここからrtTrace()を呼ぶことで後述のClosest Hit Programなどが起動されていくためエントリーポイントとして考えられる。optix::Contextには複数のエントリーポイントを作ることができる。
 * **Exception**  
@@ -55,9 +55,7 @@ OptiXではユーザーがいくつかの種類のプログラムを記述する
 | Closest Hit / Any Hit | Program | GeometryInstance | Material | Context |
 | Intersection / Bounding Box | Program | GeometryInstance | Geometry | Context |
 | Ray Generation / Exception / Miss | Program | Context |
-| Selector Visit | Program | Node\* |
-
-\* NodeはGeometryGroupやTransformなどシーングラフのノードとなっているオブジェクトを表す。
+| Selector Visit | Program | Node |
 
 ## 光輸送アルゴリズムの実装
 VLRではパストレーシングを光輸送アルゴリズムとして実装している。  
