@@ -71,7 +71,7 @@ https://rayspace.xyz/CG/contents/path_tracing/
 https://speakerdeck.com/shocker_0x15/path-tracing
 
 ### attribute変数の最小化
-衝突点の情報をIntersection Programで全て計算してattributeとして保持するのは、衝突点が実際に最近点になるか不明かつGPUのレジスター使用量にも悪影響があるため効率が悪い。物体表面の位置はプリミティブインデックスと2つの変数があれば特定できる。Closest Hit Programからこれらの情報を用いて最も近い衝突点の情報を復元する。
+衝突点の情報をIntersection Programで全て計算してattributeとして保持するのは、衝突点が実際に最近点になるか不明かつGPUのレジスター使用量にも悪影響があるため効率が悪い。物体表面の位置はプリミティブインデックスと2つの変数があれば特定できる。Closest Hit Programからこれらの情報を用いて最も近い衝突点の情報を復元する。  
 Closest Hit ProgramからはGeometryスコープの変数にはアクセスできない。頂点バッファーなどの幾何情報にアクセスする必要があるため、それらの情報はGeometryではなく、GeometryInstanceスコープにバインドしておく(Intersection / Boudning Box ProgramからGeometryInstanceは参照することができる)。
 
 ### 様々なマテリアルの実現
