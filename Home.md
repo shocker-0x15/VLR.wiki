@@ -57,7 +57,7 @@ OptiXではユーザーがいくつかの種類の(optix::ProgramというOptiX�
 | Ray Generation / Exception / Miss | Program | Context |
 | Selector Visit | Program | Node |
 
-Callable Programはそれを呼んだProgramのスコープを継承する。
+Callable ProgramはそれがバインドされているProgramのスコープを継承する。
 後述のBindless Callable Programの場合はCallable Program自身が一番、二番目にContextを参照する。
 
 ## 光輸送アルゴリズムの実装
