@@ -29,7 +29,7 @@ OptiXではユーザーがいくつかの種類の(optix::ProgramというOptiX�
   レイと物体の衝突判定を記述する。プリミティブインデックスが取得できるため、例えば三角形メッシュでは処理すべき三角形を特定できる。  
   任意の構造体をattributeと呼ばれるシステム変数としてClosest Hit / Any Hit Programへと伝えることができる。
 * **Bounding Box**  
-  物体を構成するプリミティブごとのBoudning Box (AABB)を計算する。
+  物体を構成するプリミティブごとのBounding Box (AABB)を計算する。
 * **Selector Visit**  
   後述のシーングラフをトラバース中に動的にメッシュのLOD選択などを行う際に記述する。
 * **Callable**  
