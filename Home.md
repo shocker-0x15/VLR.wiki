@@ -144,12 +144,6 @@ struct SurfaceMaterialDescriptor {
     uint32_t edfProcedureSetIndex;
 #define VLR_MAX_NUM_MATERIAL_DESCRIPTOR_SLOTS (28)
     uint32_t data[VLR_MAX_NUM_MATERIAL_DESCRIPTOR_SLOTS];
-
-    template <typename T>
-    T* getData() const {
-        static_assert(sizeof(T) <= sizeof(data), "Too big node data.");
-        return (T*)data;
-    }
 };
 
 ...
